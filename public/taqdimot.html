@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P13 · UstaTop — 16 slaydli mahsulot taqdimoti</title>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --card: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --light: #64748B;
+      --teal: #0F766E;
+      --teal-soft: #ECFDF5;
+      --teal-border: #A7F3D0;
+      --red: #B91C1C;
+      --red-soft: #FEF2F2;
+      --border: #E2E8F0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 4px;
+      background: #E2E8F0;
+      width: 100%;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--teal);
+      transition: width 0.25s ease;
+    }
+    .deck {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 56px;
+      position: relative;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1060px;
+      animation: fadeIn 0.22s ease;
+    }
+    .slide.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 52px;
+      line-height: 1.08;
+      margin: 0 0 18px;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-size: 38px;
+      line-height: 1.15;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      font-size: 20px;
+      color: var(--muted);
+      max-width: 780px;
+      line-height: 1.5;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+    }
+    .box.accent {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+    }
+    .box.danger {
+      background: var(--red-soft);
+      border-color: #FECACA;
+    }
+    .big-num {
+      font-size: 54px;
+      font-weight: 800;
+      color: var(--teal);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .mono {
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 13px;
+      background: #F1F5F9;
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+    ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .slide-footer {
+      height: 54px;
+      padding: 0 32px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--light);
+    }
+    .nav-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-btn:hover { background: #F1F5F9; }
+    .nav-btn.primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+  </style>
+</head>
+<body>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="deck">
+    <!-- 01 -->
+    <section class="slide active">
+      <div class="kicker">DIK1305 · DASTURIY INJINIRINGGA KIRISH · P13</div>
+      <h1 style="color:var(--teal);">ustatop.p13</h1>
+      <h2>Uy ta’miri ustalarini topish platformasi</h2>
+      <p class="lead">Bitta e’lon orqali bir nechta ustadan aniq narx, ish tarkibi va boshlash sanasi bilan taklif olish, solishtirish va yagona ustani tanlash tizimi.</p>
+      <div class="grid-3">
+        <div class="box"><div class="tag">Talaba</div><strong>Abdumalikov Nurjan</strong><br><span style="color:var(--light)">Guruh: SWE-102A</span></div>
+        <div class="box"><div class="tag">O‘qituvchi</div><strong>Ergashev Muhammadsodiq</strong><br><span style="color:var(--light)">Cyber University · 2026–2027</span></div>
+        <div class="box accent"><div class="tag">1-Reliz toifasi</div><strong>Santexnika</strong><br><span style="color:var(--teal)">3 usta → 1 kelishuv → Yopish</span></div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide">
+      <div class="kicker">02 · BUYURTMACHI VA USTA VAZIYATI</div>
+      <h2>An’anaviy usta izlash — eski yuk</h2>
+      <p class="lead">Uy egasi bir muammoni har bir ustaga alohida qo‘ng‘iroqda tushuntiradi; usta esa rasm va hajmni ko‘rmay taxminiy narx aytadi.</p>
+      <div class="grid-3">
+        <div class="box"><div class="tag">01 · Vaqt yo‘qotish</div><h3>Takroriy tushuntirish</h3><p style="color:var(--muted)">Har bir ustaga telefon orqali manzil, muammo va muddatni qayta-qayta aytishga to‘g‘ri keladi.</p></div>
+        <div class="box"><div class="tag">02 · Noaniq baho</div><h3>Rasmsiz taxmin</h3><p style="color:var(--muted)">Usta muammoni oldindan ko‘rmagani uchun kelganda narx yoki ish hajmi o‘zgarib ketadi.</p></div>
+        <div class="box"><div class="tag">03 · Solishtirish yo‘q</div><h3>Tarqoq kelishuv</h3><p style="color:var(--muted)">Narx, ish tarkibi va boshlash sanasini bitta ekranda yonma-yon solishtirish imkonsiz.</p></div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide">
+      <div class="kicker">03 · BIRINCHI RELIZ VIZYONI</div>
+      <h2>Bitta e’lon. Uchta taklif. Bitta kelishuv.</h2>
+      <div class="grid-3" style="text-align:center;">
+        <div class="box"><div class="big-num">1</div><strong>Xizmat toifasi</strong><p style="color:var(--light)">Santexnika (MVP chegarasi)</p></div>
+        <div class="box"><div class="big-num">3</div><strong>Tuzilgan taklif</strong><p style="color:var(--light)">Narx + Ish tarkibi + Sana</p></div>
+        <div class="box accent"><div class="big-num">2</div><strong>Sinxron kabinet</strong><p style="color:var(--teal)">Mijoz va Usta bir holatni ko‘radi</p></div>
+      </div>
+      <p class="lead" style="margin-top:24px;">Mijoz rasm, tavsif, hudud va muddatni kiritadi; ustalar aniq taklif yuboradi; tanlangan taklif e’lonni yopadi va ish tarixiga tushadi.</p>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide">
+      <div class="kicker">04 · LOYIHA YO‘LI (A09–A15)</div>
+      <h2>Texnik topshiriqdan jonli CI/CD relizgacha</h2>
+      <div class="grid-2">
+        <div class="box"><div class="tag">01 · Loyihalash (A09 + A10)</div><ul><li>TT, B01–B03 biznes qoidalari va AC01–AC05 mezonlari</li><li>Modulli monolit arxitekturasi</li><li>W01–W06 wireframelari va HTML prototip</li></ul></div>
+        <div class="box"><div class="tag">02 · Versiyalar (A11)</div><ul><li><span class="mono">feature/offer-acceptance-rule</span> branchi</li><li>4 ta mazmunli commit va PR #1 merge</li><li>T01–T04 qabul/rad avtomatik testlari</li></ul></div>
+        <div class="box"><div class="tag">03 · CI/CD va Demo (A14 + A15)</div><ul><li>GitHub Actions <span class="mono">ci.yml</span> va <span class="mono">deploy-pages.yml</span></li><li>Test yiqilsa reliz to‘xtashi (Verify gate)</li><li>GitHub Pages jonli demo va v1.0.0 reliz</li></ul></div>
+        <div class="box accent"><div class="tag">Natija</div><h3>To‘liq tekshiriladigan mahsulot</h3><p style="color:var(--teal)">Har bir talab kod, git tarixi, test logi va jonli havola bilan tasdiqlangan.</p></div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide">
+      <div class="kicker">05 · TEXNOLOGIK STACK</div>
+      <h2>Yengil, tezkor va nol-bog‘liqlikli yechim</h2>
+      <div class="grid-3">
+        <div class="box"><div class="tag">Frontend</div><h3>HTML5 + CSS3 + Vanilla JS</h3><p style="color:var(--muted)">Brauzerda darhol ishlaydi, tashqi CDN shart emas; GitHub Pages’da statik xizmat qilinadi.</p></div>
+        <div class="box"><div class="tag">Backend</div><h3>Node.js 20 HTTP + ESM</h3><p style="color:var(--muted)"><span class="mono">src/domain/repairPlatform.mjs</span> sof biznes mantiqni HTTP serverdan ajratib turadi.</p></div>
+        <div class="box"><div class="tag">Test &amp; CI/CD</div><h3>node:assert + GitHub Actions</h3><p style="color:var(--muted)">T01–T04 unit testlar va jonli HTTP smoke testi har pushda avtomatik ishlaydi.</p></div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide">
+      <div class="kicker">06 · FOYDALANUVCHI OQIMI</div>
+      <h2>W01 → W06: Oddiy va tushunarli yo‘l</h2>
+      <div class="grid-3">
+        <div class="box"><div class="tag">1-qadam · W01</div><h3>E’lon yaratish</h3><p style="color:var(--muted)">Aziz Rahimov: “Oshxona quvuri va sifon oqishi”, rasm, Chilonzor, 18-dekabr muddati.</p></div>
+        <div class="box"><div class="tag">2-qadam · W02/W03</div><h3>3 usta taklifi</h3><p style="color:var(--muted)">Rustam (280k / 15-dek), Jamshid (240k / 17-dek), Bobur (350k / 16-dek) yonma-yon chiqadi.</p></div>
+        <div class="box accent"><div class="tag">3-qadam · W04/W06</div><h3>Qabul va tarix</h3><p style="color:var(--teal)">Rustam tanlanadi → e’lon CLOSED → ikkala kabinetda AGREED va Ish tarixida saqlanadi.</p></div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide">
+      <div class="kicker">07 · BIZNES QOIDALARI</div>
+      <h2>Uchta qat’iy himoya qoidasi</h2>
+      <div class="grid-3">
+        <div class="box danger"><div class="tag">B01 · LISTING_CLOSED</div><h3>409 Rad etish</h3><p>E’lon <span class="mono">CLOSED</span> bo‘lgach yangi taklif yuborilsa, sababli xabar va ochiq e’lonlarga qaytish tugmasi chiqadi.</p></div>
+        <div class="box accent"><div class="tag">B02 · Yagona g‘olib</div><h3>1 ta ACCEPTED</h3><p>Bir e’londa faqat bitta taklif qabul qilinadi, qolganlari avtomatik <span class="mono">NOT_SELECTED</span> bo‘ladi.</p></div>
+        <div class="box"><div class="tag">B03 · DUPLICATE_OFFER</div><h3>409 Takroriy taklif</h3><p style="color:var(--muted)">Bitta usta bir xil e’longa ikkinchi marta taklif yubora olmaydi.</p></div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide">
+      <div class="kicker">08 · NAMOYISH SSENARIYSI</div>
+      <h2>Uch taklifni solishtirish va tez ustani tanlash</h2>
+      <div class="grid-3">
+        <div class="box accent"><div class="tag">Eng tez boshlaydi ★</div><h3>Usta Rustam Karimov</h3><p><strong>280 000 so‘m</strong><br>Boshlash: <strong>2026-12-15 09:00</strong><br>Sifon + qistirma + bosim testi + 6 oy kafolat</p></div>
+        <div class="box"><div class="tag">Eng arzon</div><h3>Usta Jamshid Alimov</h3><p><strong>240 000 so‘m</strong><br>Boshlash: 2026-12-17 14:00<br>Eski qistirmani almashtirish</p></div>
+        <div class="box"><div class="tag">Premium</div><h3>Usta Bobur Toshmatov</h3><p><strong>350 000 so‘m</strong><br>Boshlash: 2026-12-16 11:00<br>Latun sifon o‘rnatish</p></div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide">
+      <div class="kicker">09 · SINXRON HOLAT</div>
+      <h2>Ikkala kabinetda bir xil haqiqat</h2>
+      <div class="grid-2">
+        <div class="box accent"><div class="tag">Mijoz kabineti · Aziz Rahimov</div><h3>E’lon: YOPILGAN (CLOSED)</h3><ul><li>Tanlangan usta: Usta Rustam Karimov</li><li>Kelishilgan narx: 280 000 so‘m</li><li>Ish tarixi: JOB-301 (AGREED)</li></ul></div>
+        <div class="box accent"><div class="tag">Usta kabineti · Rustam Karimov</div><h3>Buyurtma: KELISHILGAN (AGREED)</h3><ul><li>Buyurtmachi: Aziz Rahimov</li><li>Manzil: Chilonzor tumani, 12-mavze</li><li>Boshlash: 2026-12-15 09:00</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide">
+      <div class="kicker">10 · RAD ETISH HIMOYASI</div>
+      <h2>Yopilgan e’longa 4-chi usta taklifi o‘tmaydi</h2>
+      <div class="box danger" style="margin-top:24px;">
+        <div class="tag">409 · LISTING_CLOSED</div>
+        <h3>Usta Sardor Bekov taklifi rad etildi</h3>
+        <p>“Bu e’lon yopilgan: mijoz allaqachon usta tanlagan.” — takliflar soni (3 ta) va ish tarixi (1 ta) o‘zgarmaydi.</p>
+        <p><strong>Keyingi amal:</strong> Ochiq e’lonlar ro‘yxatiga qaytish.</p>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide">
+      <div class="kicker">11 · ARXITEKTURA</div>
+      <h2>Modulli monolit tuzilmasi</h2>
+      <div class="grid-2">
+        <div class="box"><h3>Nega modulli monolit?</h3><ul><li>E’lonni yopish, taklifni belgilash va ish tarixini yozish bitta atomar amalda bajariladi.</li><li>Mikroxizmatlardagi tarmoq kechikishi va sinxronlash murakkabligi yo‘q.</li></ul></div>
+        <div class="box"><h3>Modullar mas’uliyati</h3><ul><li><span class="mono">public/index.html</span> — W01–W06 UI</li><li><span class="mono">src/domain/repairPlatform.mjs</span> — B01–B03 qoidalar</li><li><span class="mono">src/server.mjs</span> — REST API va statik server</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide">
+      <div class="kicker">12 · GIT VA GITHUB TARIXI</div>
+      <h2>Alohida branch, 4 commit va PR #1</h2>
+      <div class="box" style="margin-top:20px;">
+        <p><span class="mono">feature/offer-acceptance-rule</span> → <strong>PR #1 Merged into main</strong></p>
+        <ul>
+          <li><strong>Commit 1:</strong> <span class="mono">docs:</span> TT, arxitektura, W01–W06 wireframelari va demo skripti</li>
+          <li><strong>Commit 2:</strong> <span class="mono">feat(domain):</span> Qabul/rad biznes qoidalari va HTTP server</li>
+          <li><strong>Commit 3:</strong> <span class="mono">feat(web):</span> Interaktiv solishtirish va kabinetlar UI</li>
+          <li><strong>Commit 4:</strong> <span class="mono">test:</span> T01–T04 biznes qoidalari va HTTP smoke testlari</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide">
+      <div class="kicker">13 · AVTOMATIK TESTLAR</div>
+      <h2>Ikki asosiy holat va qo‘shimcha himoyalar</h2>
+      <div class="grid-2">
+        <div class="box accent"><div class="tag">T01 · Qabul (PASS)</div><h3>200 · OFFER_ACCEPTED</h3><p>3 taklif solishtirildi, eng tez usta tanlandi, e’lon <span class="mono">CLOSED</span> bo‘ldi, ikkala kabinetda <span class="mono">AGREED</span> chiqdi.</p></div>
+        <div class="box danger"><div class="tag">T02 · Rad (PASS)</div><h3>409 · LISTING_CLOSED</h3><p>Yopilgan e’longa 4-chi usta taklifi rad etildi; takliflar soni 3 taligicha qoldi.</p></div>
+        <div class="box"><div class="tag">T03 &amp; T04 (PASS)</div><p>Takroriy taklif (<span class="mono">409 DUPLICATE_OFFER</span>) va yopilgan e’londa qayta tanlash (<span class="mono">409 LISTING_CLOSED</span>) bloklandi.</p></div>
+        <div class="box"><div class="tag">HTTP Smoke (PASS)</div><p><span class="mono">GET /api/health → 200</span>, <span class="mono">POST accept → 200</span>, <span class="mono">POST closed bid → 409</span>.</p></div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide">
+      <div class="kicker">14 · CI/CD PIPELINE VA ROLLBACK</div>
+      <h2>Xato bo‘lsa, reliz to‘xtaydi</h2>
+      <div class="grid-2">
+        <div class="box"><h3>GitHub Actions zanjiri</h3><ul><li><strong>01 Push/PR:</strong> <span class="mono">main</span> ga kod keladi</li><li><strong>02 Verify:</strong> <span class="mono">npm test</span> + <span class="mono">npm run smoke</span></li><li><strong>03 Gate:</strong> Test yiqilsa → <strong>Reliz yo‘q</strong></li><li><strong>04 Deploy:</strong> GitHub Pages artifact + Release <span class="mono">v1.0.0</span></li></ul></div>
+        <div class="box"><h3>Rollback (Qaytish) rejasi</h3><ul><li>1. Nosoz relizni to‘xtatish</li><li>2. Oldingi barqaror tag/commitga qaytish (<span class="mono">git revert</span>)</li><li>3. Smoke test va jonli URLni qayta tekshirish</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide">
+      <div class="kicker">15 · KEYINGI BOSQICHLAR (ROADMAP)</div>
+      <h2>Ikkinchi relizga tayyor yo‘l xaritasi</h2>
+      <div class="grid-3">
+        <div class="box"><div class="tag">Baza</div><h3>SQLite / D1 saqlash</h3><p style="color:var(--muted)">Xotira o‘rniga doimiy SQL jadval va migratsiyalar.</p></div>
+        <div class="box"><div class="tag">Kengayish</div><h3>Yangi toifalar</h3><p style="color:var(--muted)">Santexnika yoniga Elektrik, Konditsioner va Mebel toifalarini qo‘shish.</p></div>
+        <div class="box"><div class="tag">Bildirishnoma</div><h3>Telegram / SMS</h3><p style="color:var(--muted)">Taklif qabul qilinganda ustaga va mijozga tezkor xabar yuborish.</p></div>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="slide" style="text-align:center;">
+      <div class="kicker">16 · YAKUN</div>
+      <h1 style="color:var(--teal); font-size:64px;">Rahmat!</h1>
+      <p class="lead" style="margin:0 auto 22px;">Abdumalikov Nurjan · Guruh SWE-102A · P13 Uy ta’miri ustalarini topish platformasi</p>
+      <div class="box" style="display:inline-block; text-align:left;">
+        <strong>Repo:</strong> <span class="mono">github.com/nurjanabdumalikov-wq/p13-uy-tamiri-platformasi</span><br>
+        <strong>Live Demo:</strong> <span class="mono">nurjanabdumalikov-wq.github.io/p13-uy-tamiri-platformasi/</span><br>
+        <strong>Ishga tushirish:</strong> <span class="mono">npm start</span> · <strong>Test:</strong> <span class="mono">npm test</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="slide-footer">
+    <div>P13 · UstaTop · Abdumalikov Nurjan (SWE-102A)</div>
+    <div id="slideCounter">01 / 16</div>
+    <div class="nav-btns">
+      <button class="nav-btn" onclick="prevSlide()">← Oldingi</button>
+      <button class="nav-btn primary" onclick="nextSlide()">Keyingi →</button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let idx = 0;
+
+    function showSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('slideCounter').textContent = `${String(idx + 1).padStart(2, '0')} / ${slides.length}`;
+      document.getElementById('progressFill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+    }
+    function nextSlide() { showSlide(idx + 1); }
+    function prevSlide() { showSlide(idx - 1); }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+    showSlide(0);
+  </script>
+</body>
+</html>

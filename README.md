@@ -5,6 +5,13 @@
 - **Fan:** DIK1305 — Dasturiy injiniringga kirish (Cyber University, 2026–2027)
 - **O‘qituvchi:** Katta o‘qituvchi Ergashev Muhammadsodiq
 - **Loyiha kodi:** P13
+- **Demo versiya:** `v1.0.0`
+
+## Jonli havolalar
+
+- **Interaktiv mini-ilova (GitHub Pages):** https://nurjanabdumalikov-wq.github.io/p13-uy-tamiri-platformasi/
+- **16 slaydli web taqdimot:** https://nurjanabdumalikov-wq.github.io/p13-uy-tamiri-platformasi/taqdimot.html
+- **GitHub repozitoriy:** https://github.com/nurjanabdumalikov-wq/p13-uy-tamiri-platformasi
 
 ## Muammo va maqsad
 
@@ -47,3 +54,9 @@ npm test
 # 3. HTTP server smoke testini ishga tushirish
 npm run smoke
 ```
+
+## CI/CD va Rollback rejasi
+
+- **CI (`.github/workflows/ci.yml`):** `main` branchiga har push va pull requestda `npm test` hamda `npm run smoke` avtomatik bajariladi.
+- **CD (`.github/workflows/deploy-pages.yml`):** Avval `verify` jobida testlar tekshiriladi (yiqilsa reliz to‘xtaydi), so‘ngra `public/` katalogi GitHub Pages muhitiga joylanadi.
+- **Rollback:** Muammo aniqlansa reliz to‘xtatiladi, oldingi barqaror tag/commitga (`git revert`) qaytiladi va smoke test bilan tekshiriladi.
