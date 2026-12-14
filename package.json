@@ -1,0 +1,13 @@
+{
+  "name": "p13-uy-tamiri-platformasi",
+  "version": "1.0.0",
+  "description": "DIK1305 P13 — Uy ta'miri ustalarini topish platformasi (UstaTop). Abdumalikov Nurjan, SWE-102A.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node tests/offer-rule.test.mjs",
+    "smoke": "node tests/smoke.test.mjs"
+  },
+  "author": "Abdumalikov Nurjan (SWE-102A)",
+  "license": "MIT"
+}
