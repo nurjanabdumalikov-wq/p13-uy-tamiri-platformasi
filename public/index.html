@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UstaTop · P13 — Uy ta’miri ustalarini topish platformasi</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-soft: #F1F5F9;
+      --ink: #0F172A;
+      --ink-muted: #475569;
+      --ink-light: #64748B;
+      --border: #E2E8F0;
+      --teal: #0F766E;
+      --teal-dark: #115E59;
+      --teal-soft: #CCFBF1;
+      --teal-bg: #F0FDFA;
+      --amber: #B45309;
+      --amber-bg: #FEF3C7;
+      --green: #15803D;
+      --green-bg: #DCFCE7;
+      --green-border: #86EFAC;
+      --red: #B91C1C;
+      --red-bg: #FEF2F2;
+      --red-border: #FECACA;
+      --blue: #1D4ED8;
+      --blue-bg: #DBEAFE;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0F766E, #14B8A6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-light);
+    }
+
+    .meta-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+    }
+    .pill-teal {
+      background: var(--teal-bg);
+      color: var(--teal-dark);
+      border-color: #99F6E4;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Demo Stepper Bar */
+    .stepper-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .stepper-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--teal);
+    }
+    .stepper-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .step-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .step-btn:hover { background: #E2E8F0; color: var(--ink); }
+    .step-btn.active {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+    .step-btn.danger-outline {
+      border-color: var(--red-border);
+      background: var(--red-bg);
+      color: var(--red);
+    }
+    .step-btn.danger-outline.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    /* Role Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--ink-light);
+      margin: 2px 0 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-open { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+    .badge-closed { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+    .badge-fast { background: var(--teal-soft); color: var(--teal-dark); }
+    .badge-cheap { background: var(--amber-bg); color: var(--amber); }
+    .badge-agreed { background: var(--green-bg); color: var(--green); }
+    .badge-muted { background: var(--surface-soft); color: var(--ink-light); }
+
+    /* Listing summary grid */
+    .listing-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .listing-grid { grid-template-columns: 1fr; }
+    }
+    .photo-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #F8FAFC;
+      overflow: hidden;
+      padding: 8px;
+    }
+    .photo-box svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 680px) {
+      .kv-grid { grid-template-columns: 1fr; }
+    }
+    .kv-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .kv-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-light);
+    }
+    .kv-val {
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* Comparison Cards */
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 900px) {
+      .offers-grid { grid-template-columns: 1fr; }
+    }
+    .offer-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: 0.15s ease;
+    }
+    .offer-card.fastest {
+      border-color: #14B8A6;
+      background: #F9FEFD;
+    }
+    .offer-card.accepted {
+      border-color: #16A34A;
+      background: #F0FDF4;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+    }
+    .offer-card.not-selected {
+      opacity: 0.64;
+      background: var(--surface-soft);
+    }
+    .offer-price {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .offer-start {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      background: var(--teal-bg);
+      border: 1px solid #99F6E4;
+      padding: 6px 10px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+    .offer-scope {
+      font-size: 13px;
+      color: var(--ink-muted);
+      background: var(--surface-soft);
+      padding: 10px;
+      border-radius: 9px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-primary:hover { background: var(--teal-dark); }
+    .btn-danger { background: var(--red); color: #fff; }
+    .btn-danger:hover { background: #991B1B; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--surface-soft); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Alerts */
+    .alert {
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      border: 1px solid;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .alert-success {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: #14532D;
+    }
+    .alert-error {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: #7F1D1D;
+    }
+    .alert-title {
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+    .alert-desc {
+      font-size: 13px;
+    }
+    .mono {
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.07);
+    }
+
+    /* Dual Synced Cabinets */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 820px) {
+      .dual-grid { grid-template-columns: 1fr; }
+    }
+    .cabinet-box {
+      border: 1.5px solid var(--green-border);
+      background: #F7FEE7;
+      background: linear-gradient(180deg, #F0FDF4 0%, #FFFFFF 100%);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: 13px; font-weight: 700; color: var(--ink-muted); }
+    input, textarea, select {
+      font-family: inherit;
+      font-size: 14px;
+      padding: 10px 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 9px;
+      background: #fff;
+      color: var(--ink);
+    }
+    input[readonly] { background: var(--surface-soft); color: var(--ink-muted); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-light);
+      background: var(--surface-soft);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-light);
+      padding: 16px 0 28px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">UT</div>
+        <div>
+          <div class="brand-title">UstaTop · P13</div>
+          <div class="brand-sub">Uy ta’miri ustalarini topish platformasi · 1-reliz (Santexnika)</div>
+        </div>
+      </div>
+      <div class="meta-pills">
+        <span class="pill pill-teal">DIK1305 · A09–A15</span>
+        <span class="pill">Abdumalikov Nurjan · SWE-102A</span>
+        <span class="pill" id="modeBadge">Interaktiv prototip</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Demo Scenario Stepper -->
+    <section class="stepper-card" aria-label="Namoyish ssenariysi">
+      <div>
+        <div class="stepper-label">Namoyish ssenariysi (P13)</div>
+        <div style="font-size:13px; color:var(--ink-muted);">
+          3 taklif → eng tez ustani tanlash → e’lon yopilishi → rad etish himoyasi
+        </div>
+      </div>
+      <div class="stepper-actions">
+        <button class="step-btn" id="stepCreate" onclick="applyDemoMode('create')">1. E’lon yaratish (W01)</button>
+        <button class="step-btn" id="stepCompare" onclick="applyDemoMode('compare')">2. 3 taklifni solishtirish</button>
+        <button class="step-btn" id="stepAccepted" onclick="applyDemoMode('accepted')">3. Eng tez ustani tanlash (Qabul)</button>
+        <button class="step-btn danger-outline" id="stepRejected" onclick="applyDemoMode('rejected')">4. Yopilgan e’longa taklif (Rad)</button>
+        <button class="step-btn" onclick="resetDemo()">Qayta boshlash</button>
+      </div>
+    </section>
+
+    <!-- Role Switcher -->
+    <nav class="tabs" aria-label="Kabinetlar">
+      <button class="tab-btn" id="tabClient" onclick="switchTab('client')">Mijoz kabineti (Aziz Rahimov)</button>
+      <button class="tab-btn" id="tabMaster" onclick="switchTab('master')">Usta kabineti (Taklif &amp; Kelishuv)</button>
+      <button class="tab-btn" id="tabCreate" onclick="switchTab('create')">Yangi e’lon yaratish (W01)</button>
+    </nav>
+
+    <!-- Live Feedback Alert -->
+    <div id="feedbackArea"></div>
+
+    <!-- Main Dynamic View -->
+    <div id="appRoot"></div>
+
+    <div class="footer-note">
+      P13 · UstaTop — Cyber University · Dasturiy injiniringga kirish (Katta o‘qituvchi: Ergashev Muhammadsodiq)
+    </div>
+  </main>
+
+  <script>
+    const ALLOWED_CATEGORY = 'Santexnika';
+
+    const PIPE_LEAK_SVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" role="img" aria-label="Oshxona quvuri va sifon oqishi">
+        <rect width="360" height="200" rx="12" fill="#F1F5F9"/>
+        <rect x="24" y="18" width="312" height="26" rx="6" fill="#CBD5E1"/>
+        <rect x="144" y="44" width="72" height="18" rx="4" fill="#94A3B8"/>
+        <path d="M168 62 v40 c0 24 38 24 38 0 v-12 h34 v28 h-20" fill="none" stroke="#475569" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="155" y="86" width="26" height="10" rx="3" fill="#0F766E"/>
+        <path d="M168 118 c-8 14 -10 22 0 30 c10 -8 8 -16 0 -30z" fill="#0284C7"/>
+        <path d="M190 132 c-6 10 -7 16 0 22 c7 -6 6 -12 0 -22z" fill="#38BDF8"/>
+        <ellipse cx="176" cy="174" rx="58" ry="10" fill="#BAE6FD"/>
+        <rect x="22" y="154" width="118" height="26" rx="6" fill="#FEF2F2" stroke="#FECACA"/>
+        <text x="31" y="171" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#B91C1C">Sifon bo'g'ini oqmoqda</text>
+      </svg>
+    `;
+
+    const ALT_FAUCET_SVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" role="img" aria-label="Hammom kranidan suv tomchilashi">
+        <rect width="360" height="200" rx="12" fill="#F1F5F9"/>
+        <rect x="30" y="140" width="300" height="28" rx="8" fill="#CBD5E1"/>
+        <path d="M120 140 v-52 c0-26 42-26 42 0 v10" fill="none" stroke="#475569" stroke-width="16" stroke-linecap="round"/>
+        <path d="M162 106 c-6 12 -8 18 0 24 c8 -6 6 -12 0 -24z" fill="#0284C7"/>
+        <rect x="24" y="24" width="136" height="26" rx="6" fill="#FEF3C7" stroke="#FDE68A"/>
+        <text x="34" y="41" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#B45309">Kran kartriji nosoz</text>
+      </svg>
+    `;
+
+    function createInitialState() {
+      return {
+        activeTab: 'client',
+        activeListingId: 'LST-101',
+        feedback: null,
+        selectedMasterView: 'MST-01',
+        listings: [
+          {
+            id: 'LST-101',
+            clientName: 'Aziz Rahimov',
+            category: ALLOWED_CATEGORY,
+            title: 'Oshxona quvuri va sifon oqishini bartaraf etish',
+            description: 'Oshxona rakovinasi ostidagi sifon bo‘g‘inidan suv tomchilamoqda. Qistirma yoki sifonni almashtirib, bosim ostida tekshirish kerak.',
+            photoSvg: PIPE_LEAK_SVG,
+            district: 'Chilonzor tumani, 12-mavze',
+            deadlineDate: '2026-12-18',
+            status: 'OPEN',
+            acceptedOfferId: null,
+            createdAt: '2026-12-14 10:00'
+          }
+        ],
+        offers: [
+          {
+            id: 'OFR-201',
+            listingId: 'LST-101',
+            masterId: 'MST-01',
+            masterName: 'Usta Rustam Karimov',
+            priceUzs: 280000,
+            workScope: 'Sifon va rezina qistirmani to‘liq almashtirish, 15 daqiqa bosim testi, 6 oy kafolat',
+            startDate: '2026-12-15 09:00',
+            experienceYears: 8,
+            rating: 4.9,
+            status: 'PENDING'
+          },
+          {
+            id: 'OFR-202',
+            listingId: 'LST-101',
+            masterId: 'MST-02',
+            masterName: 'Usta Jamshid Alimov',
+            priceUzs: 240000,
+            workScope: 'Eski qistirmani almashtirish va germetik bilan zichlash',
+            startDate: '2026-12-17 14:00',
+            experienceYears: 5,
+            rating: 4.7,
+            status: 'PENDING'
+          },
+          {
+            id: 'OFR-203',
+            listingId: 'LST-101',
+            masterId: 'MST-03',
+            masterName: 'Usta Bobur Toshmatov',
+            priceUzs: 350000,
+            workScope: 'Yangi latun sifon o‘rnatish, quvur ulash va tozalash ishlari',
+            startDate: '2026-12-16 11:00',
+            experienceYears: 10,
+            rating: 4.8,
+            status: 'PENDING'
+          }
+        ],
+        jobHistory: []
+      };
+    }
+
+    let state = createInitialState();
+    let seqListing = 101;
+    let seqOffer = 203;
+    let seqJob = 300;
+    let currentDemoMode = 'compare';
+
+    function formatUzs(num) {
+      return Number(num).toLocaleString('uz-UZ').replace(/,/g, ' ') + ' so‘m';
+    }
+
+    function getListing(id) {
+      return state.listings.find(l => l.id === id) || state.listings[0];
+    }
+
+    function getOffersForListing(listingId) {
+      const list = state.offers.filter(o => o.listingId === listingId);
+      if (!list.length) return [];
+      const earliest = list.reduce((min, o) => o.startDate < min ? o.startDate : min, list[0].startDate);
+      const cheapest = list.reduce((min, o) => o.priceUzs < min ? o.priceUzs : min, list[0].priceUzs);
+      return list.map(o => ({
+        ...o,
+        isFastestStart: o.startDate === earliest,
+        isLowestPrice: o.priceUzs === cheapest
+      }));
+    }
+
+    function acceptOffer(listingId, offerId) {
+      const listing = getListing(listingId);
+      if (!listing) return;
+
+      if (listing.status !== 'OPEN') {
+        state.feedback = {
+          type: 'error',
+          code: '409 · LISTING_CLOSED',
+          title: 'Ikkinchi ustani tanlab bo‘lmaydi',
+          message: 'Bu e’lon allaqachon yopilgan va usta tanlangan.',
+          nextActionLabel: 'Ish tarixini ko‘rish',
+          nextActionFn: "switchTab('client')"
+        };
+        render();
+        return;
+      }
+
+      const target = state.offers.find(o => o.id === offerId && o.listingId === listingId);
+      if (!target) return;
+
+      state.offers.forEach(o => {
+        if (o.listingId === listingId) {
+          o.status = o.id === offerId ? 'ACCEPTED' : 'NOT_SELECTED';
+        }
+      });
+
+      listing.status = 'CLOSED';
+      listing.acceptedOfferId = offerId;
+      state.selectedMasterView = target.masterId;
+      seqJob += 1;
+
+      state.jobHistory.unshift({
+        id: `JOB-${seqJob}`,
+        listingId: listing.id,
+        listingTitle: listing.title,
+        category: listing.category,
+        district: listing.district,
+        clientName: listing.clientName,
+        offerId: target.id,
+        masterId: target.masterId,
+        masterName: target.masterName,
+        priceUzs: target.priceUzs,
+        workScope: target.workScope,
+        startDate: target.startDate,
+        status: 'AGREED',
+        agreedAt: '2026-12-14 14:20'
+      });
+
+      state.feedback = {
+        type: 'success',
+        code: '200 · OFFER_ACCEPTED',
+        title: `Kelishuv tasdiqlandi: ${target.masterName} tanlandi!`,
+        message: `E’lon (${listing.id}) yangi takliflar uchun yopildi. Kelishilgan ish holati Mijoz va Usta kabinetlarida sinxron yangilandi.`,
+        nextActionLabel: 'Yopilgan e’longa 4-chi usta taklifini sinab ko‘rish (Rad holati)',
+        nextActionFn: 'simulateFourthMasterRejection()'
+      };
+
+      currentDemoMode = 'accepted';
+      render();
+    }
+
+    function submitOfferFromForm(event) {
+      event.preventDefault();
+      const form = event.target;
+      const listingId = form.listingId.value;
+      const masterId = form.masterId.value.trim();
+      const masterName = form.masterName.value.trim();
+      const priceUzs = Number(form.priceUzs.value);
+      const workScope = form.workScope.value.trim();
+      const startDate = form.startDate.value.trim();
+
+      submitOfferAction({ listingId, masterId, masterName, priceUzs, workScope, startDate });
+    }
+
+    function submitOfferAction({ listingId, masterId, masterName, priceUzs, workScope, startDate }) {
+      const listing = getListing(listingId);
+      if (!listing) return;
+
+      // B01: Closed listing guard
+      if (listing.status !== 'OPEN') {
+        state.feedback = {
+          type: 'error',
+          code: '409 · LISTING_CLOSED',
+          title: 'Taklif rad etildi — e’lon yopilgan!',
+          message: `Usta ${masterName} (${masterId}) "${listing.title}" (${listing.id}) e’loniga taklif yuborolmadi, chunki mijoz allaqachon usta tanlagan.`,
+          nextActionLabel: 'Ochiq e’lonlarni ko‘rish (yoki yangi e’lon ochish)',
+          nextActionFn: "applyDemoMode('create')"
+        };
+        currentDemoMode = 'rejected';
+        render();
+        return;
+      }
+
+      // B03: Duplicate offer guard
+      const duplicate = state.offers.find(o => o.listingId === listingId && o.masterId === masterId);
+      if (duplicate) {
+        state.feedback = {
+          type: 'error',
+          code: '409 · DUPLICATE_OFFER',
+          title: 'Takroriy taklif rad etildi',
+          message: `${masterName} ushbu e’longa allaqachon taklif yuborgan.`,
+          nextActionLabel: 'Mijoz kabinetiga qaytish',
+          nextActionFn: "switchTab('client')"
+        };
+        render();
+        return;
+      }
+
+      if (!priceUzs || priceUzs <= 0 || !workScope || !startDate) {
+        state.feedback = {
+          type: 'error',
+          code: '400 · VALIDATION_ERROR',
+          title: 'Ma’lumotlar to‘liq emas',
+          message: 'Narx (> 0), ish tarkibi va boshlash sanasini kiriting.',
+          nextActionLabel: null,
+          nextActionFn: null
+        };
+        render();
+        return;
+      }
+
+      seqOffer += 1;
+      state.offers.push({
+        id: `OFR-${seqOffer}`,
+        listingId,
+        masterId,
+        masterName,
+        priceUzs,
+        workScope,
+        startDate,
+        experienceYears: 6,
+        rating: 4.8,
+        status: 'PENDING'
+      });
+
+      state.feedback = {
+        type: 'success',
+        code: '201 · OFFER_CREATED',
+        title: `Taklif qabul qilindi: ${masterName}`,
+        message: 'Taklif Mijoz kabinetidagi yonma-yon solishtirish ro‘yxatiga qo‘shildi.',
+        nextActionLabel: 'Solishtirish ekranini ochish',
+        nextActionFn: "switchTab('client')"
+      };
+      render();
+    }
+
+    function createListingFromForm(event) {
+      event.preventDefault();
+      const form = event.target;
+      const clientName = form.clientName.value.trim();
+      const title = form.title.value.trim();
+      const description = form.description.value.trim();
+      const district = form.district.value.trim();
+      const deadlineDate = form.deadlineDate.value.trim();
+      const photoPreset = form.photoPreset.value;
+
+      if (!clientName || !title || !description || !district || !deadlineDate) {
+        state.feedback = {
+          type: 'error',
+          code: '400 · VALIDATION_ERROR',
+          title: 'Forma to‘liq to‘ldirilmagan',
+          message: 'Barcha maydonlarni to‘ldiring.',
+          nextActionLabel: null,
+          nextActionFn: null
+        };
+        render();
+        return;
+      }
+
+      seqListing += 1;
+      const newListing = {
+        id: `LST-${seqListing}`,
+        clientName,
+        category: ALLOWED_CATEGORY,
+        title,
+        description,
+        photoSvg: photoPreset === 'faucet' ? ALT_FAUCET_SVG : PIPE_LEAK_SVG,
+        district,
+        deadlineDate,
+        status: 'OPEN',
+        acceptedOfferId: null,
+        createdAt: '2026-12-14 14:25'
+      };
+      state.listings.unshift(newListing);
+      state.activeListingId = newListing.id;
+      state.activeTab = 'master';
+      state.feedback = {
+        type: 'success',
+        code: '201 · LISTING_CREATED',
+        title: `Yangi e’lon yaratildi (${newListing.id})`,
+        message: 'Endi ustalar ushbu ochiq e’lon uchun taklif yuborishi mumkin.',
+        nextActionLabel: null,
+        nextActionFn: null
+      };
+      render();
+    }
+
+    function simulateFourthMasterRejection() {
+      const listing = getListing('LST-101');
+      if (listing.status === 'OPEN') {
+        acceptOffer('LST-101', 'OFR-201');
+      }
+      state.activeTab = 'master';
+      state.activeListingId = 'LST-101';
+      submitOfferAction({
+        listingId: 'LST-101',
+        masterId: 'MST-04',
+        masterName: 'Usta Sardor Bekov',
+        priceUzs: 260000,
+        workScope: 'Sifonni almashtirish va germetiklash',
+        startDate: '2026-12-15 16:00'
+      });
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      render();
+    }
+
+    function resetDemo() {
+      state = createInitialState();
+      seqListing = 101;
+      seqOffer = 203;
+      seqJob = 300;
+      currentDemoMode = 'compare';
+      render();
+    }
+
+    function applyDemoMode(mode) {
+      state = createInitialState();
+      seqListing = 101;
+      seqOffer = 203;
+      seqJob = 300;
+      currentDemoMode = mode;
+
+      if (mode === 'create') {
+        state.activeTab = 'create';
+      } else if (mode === 'compare') {
+        state.activeTab = 'client';
+      } else if (mode === 'accepted') {
+        state.activeTab = 'client';
+        acceptOffer('LST-101', 'OFR-201');
+      } else if (mode === 'rejected') {
+        acceptOffer('LST-101', 'OFR-201');
+        simulateFourthMasterRejection();
+      } else if (mode === 'master') {
+        acceptOffer('LST-101', 'OFR-201');
+        state.feedback = null;
+        state.activeTab = 'master';
+      }
+      render();
+    }
+
+    function renderFeedback() {
+      const area = document.getElementById('feedbackArea');
+      if (!state.feedback) {
+        area.innerHTML = '';
+        return;
+      }
+      const f = state.feedback;
+      const cls = f.type === 'success' ? 'alert-success' : 'alert-error';
+      const btnCls = f.type === 'success' ? 'btn-primary' : 'btn-danger';
+      area.innerHTML = `
+        <div class="alert ${cls}" role="status">
+          <div>
+            <div class="alert-title">
+              <span class="mono">${f.code}</span> &nbsp;${f.title}
+            </div>
+            <div class="alert-desc">${f.message}</div>
+          </div>
+          ${f.nextActionLabel ? `<button class="btn ${btnCls}" onclick="${f.nextActionFn}">${f.nextActionLabel}</button>` : ''}
+        </div>
+      `;
+    }
+
+    function renderSyncedCabinets(listing) {
+      const job = state.jobHistory.find(j => j.listingId === listing.id);
+      if (!job) return '';
+      return `
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Sinxron kelishilgan ish holati (Ikkala kabinetda)</h2>
+              <p class="card-subtitle">Mijoz va tanlangan usta kabinetlarida ayni vaqtda bir xil holat ko‘rinadi</p>
+            </div>
+            <span class="badge badge-agreed">HOLAT: KELISHILGAN (AGREED)</span>
+          </div>
+          <div class="dual-grid">
+            <div class="cabinet-box">
+              <div style="font-size:12px; font-weight:800; color:var(--green); text-transform:uppercase;">Mijoz kabineti · ${job.clientName}</div>
+              <div style="font-size:16px; font-weight:700; margin:6px 0;">${job.listingTitle}</div>
+              <div style="font-size:13px; color:var(--ink-muted);">
+                <strong>Tanlangan usta:</strong> ${job.masterName}<br>
+                <strong>Kelishilgan narx:</strong> ${formatUzs(job.priceUzs)}<br>
+                <strong>Boshlash sanasi:</strong> ${job.startDate}<br>
+                <strong>E’lon holati:</strong> YOPILGAN (boshqa taklif olinmaydi)
+              </div>
+            </div>
+            <div class="cabinet-box">
+              <div style="font-size:12px; font-weight:800; color:var(--green); text-transform:uppercase;">Usta kabineti · ${job.masterName}</div>
+              <div style="font-size:16px; font-weight:700; margin:6px 0;">Buyurtma tasdiqlandi (${job.id})</div>
+              <div style="font-size:13px; color:var(--ink-muted);">
+                <strong>Buyurtmachi:</strong> ${job.clientName}<br>
+                <strong>Hudud:</strong> ${job.district}<br>
+                <strong>Ish tarkibi:</strong> ${job.workScope}<br>
+                <strong>Tasdiqlangan vaqt:</strong> ${job.agreedAt}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderJobHistory() {
+      if (!state.jobHistory.length) {
+        return `
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Ish tarixi</h2>
+                <p class="card-subtitle">Hali birorta taklif tasdiqlanmagan. Yuqoridan ustani tanlang.</p>
+              </div>
+              <span class="badge badge-muted">0 ta yozuv</span>
+            </div>
+          </section>
+        `;
+      }
+      return `
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Ish tarixi (Qabul qilingan takliflar)</h2>
+              <p class="card-subtitle">E’lon yopilgandan so‘ng kelishuv tarixi o‘zgarmas yozuv sifatida saqlanadi</p>
+            </div>
+            <span class="badge badge-agreed">${state.jobHistory.length} ta kelishuv</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Kod</th>
+                <th>E’lon</th>
+                <th>Mijoz</th>
+                <th>Tanlangan usta</th>
+                <th>Narx</th>
+                <th>Boshlash</th>
+                <th>Holat</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${state.jobHistory.map(j => `
+                <tr>
+                  <td><span class="mono">${j.id}</span></td>
+                  <td><strong>${j.listingTitle}</strong><br><span style="color:var(--ink-light)">${j.district}</span></td>
+                  <td>${j.clientName}</td>
+                  <td><strong>${j.masterName}</strong></td>
+                  <td><strong>${formatUzs(j.priceUzs)}</strong></td>
+                  <td>${j.startDate}</td>
+                  <td><span class="badge badge-agreed">${j.status}</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </section>
+      `;
+    }
+
+    function renderClientView() {
+      const listing = getListing(state.activeListingId);
+      const offers = getOffersForListing(listing.id);
+      const isClosed = listing.status === 'CLOSED';
+
+      return `
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <span class="pill pill-teal">${listing.category} · ${listing.id}</span>
+              <h1 class="card-title" style="margin-top:8px;">${listing.title}</h1>
+              <p class="card-subtitle">Buyurtmachi: <strong>${listing.clientName}</strong> · Joylangan: ${listing.createdAt}</p>
+            </div>
+            <span class="badge ${isClosed ? 'badge-closed' : 'badge-open'}">
+              ${isClosed ? 'YOPILGAN (CLOSED) — yangi takliflar yopilgan' : 'OCHIQ (OPEN) — takliflar qabul qilinmoqda'}
+            </span>
+          </div>
+
+          <div class="listing-grid">
+            <div class="photo-box">${listing.photoSvg}</div>
+            <div>
+              <div style="font-size:14px; color:var(--ink); background:var(--surface-soft); padding:14px; border-radius:10px; border:1px solid var(--border);">
+                <div style="font-size:11px; font-weight:700; color:var(--ink-light); text-transform:uppercase; margin-bottom:4px;">Muammo tavsifi</div>
+                ${listing.description}
+              </div>
+              <div class="kv-grid">
+                <div class="kv-item">
+                  <div class="kv-label">Hudud</div>
+                  <div class="kv-val">${listing.district}</div>
+                </div>
+                <div class="kv-item">
+                  <div class="kv-label">Kutilayotgan muddat</div>
+                  <div class="kv-val">${listing.deadlineDate} gacha</div>
+                </div>
+                <div class="kv-item">
+                  <div class="kv-label">Kelgan takliflar</div>
+                  <div class="kv-val">${offers.length} ta usta</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Takliflarni yonma-yon solishtirish (W03)</h2>
+              <p class="card-subtitle">Narx, ish tarkibi va boshlash sanasi bo‘yicha eng qulay ustani tanlang</p>
+            </div>
+            ${isClosed
+              ? `<button class="btn btn-danger" onclick="simulateFourthMasterRejection()">4-chi usta taklifini sinash (Rad holati)</button>`
+              : `<span class="pill">Namoyish: Eng tez usta — Rustam Karimov</span>`}
+          </div>
+
+          <div class="offers-grid">
+            ${offers.map(o => {
+              const isAcc = o.status === 'ACCEPTED';
+              const isNotSel = o.status === 'NOT_SELECTED';
+              const cardClass = isAcc ? 'accepted' : isNotSel ? 'not-selected' : (o.isFastestStart ? 'fastest' : '');
+              return `
+                <article class="offer-card ${cardClass}">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;">
+                      <div>
+                        <div style="font-size:16px; font-weight:800;">${o.masterName}</div>
+                        <div style="font-size:12px; color:var(--ink-light);">${o.experienceYears} yil tajriba · ★ ${o.rating}</div>
+                      </div>
+                      <span class="mono">${o.id}</span>
+                    </div>
+
+                    <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+                      ${o.isFastestStart ? '<span class="badge badge-fast">Eng tez boshlaydi</span>' : ''}
+                      ${o.isLowestPrice ? '<span class="badge badge-cheap">Eng arzon</span>' : ''}
+                      ${isAcc ? '<span class="badge badge-agreed">QABUL QILINDI</span>' : ''}
+                      ${isNotSel ? '<span class="badge badge-muted">Tanlanmadi</span>' : ''}
+                    </div>
+
+                    <div class="offer-price">${formatUzs(o.priceUzs)}</div>
+                    <div style="margin:10px 0;">
+                      <span class="offer-start">Boshlash: ${o.startDate}</span>
+                    </div>
+                    <div class="offer-scope">
+                      <strong>Ish tarkibi:</strong><br>${o.workScope}
+                    </div>
+                  </div>
+
+                  <div>
+                    ${isClosed
+                      ? `<button class="btn ${isAcc ? 'btn-primary' : 'btn-outline'}" style="width:100%;" disabled>
+                           ${isAcc ? 'Tanlangan usta (Kelishilgan)' : 'E’lon yopilgan'}
+                         </button>`
+                      : `<button class="btn btn-primary" style="width:100%;" onclick="acceptOffer('${listing.id}', '${o.id}')">
+                           Ushbu ustani tanlash
+                         </button>`
+                    }
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        ${renderSyncedCabinets(listing)}
+        ${renderJobHistory()}
+      `;
+    }
+
+    function renderMasterView() {
+      const listing = getListing(state.activeListingId);
+      const isClosed = listing.status === 'CLOSED';
+      const acceptedJob = state.jobHistory.find(j => j.listingId === listing.id);
+
+      return `
+        <div class="dual-grid">
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Usta kabineti — E’longa taklif berish (W02)</h2>
+                <p class="card-subtitle">Rasm, ish hajmi va muddatni ko‘rib taklif yuboring</p>
+              </div>
+              <span class="badge ${isClosed ? 'badge-closed' : 'badge-open'}">
+                ${isClosed ? 'E’LON YOPILGAN (CLOSED)' : 'OCHIQ E’LON'}
+              </span>
+            </div>
+
+            <div style="background:var(--surface-soft); border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:14px;">
+              <div style="font-weight:700;">${listing.id}: ${listing.title}</div>
+              <div style="font-size:13px; color:var(--ink-muted); margin-top:4px;">
+                Hudud: ${listing.district} · Muddat: ${listing.deadlineDate} · Mijoz: ${listing.clientName}
+              </div>
+            </div>
+
+            <form onsubmit="submitOfferFromForm(event)" class="form-grid">
+              <input type="hidden" name="listingId" value="${listing.id}">
+              <div class="field">
+                <label>Usta ID</label>
+                <input name="masterId" value="${isClosed ? 'MST-04' : 'MST-05'}" required>
+              </div>
+              <div class="field">
+                <label>Usta F.I.Sh.</label>
+                <input name="masterName" value="${isClosed ? 'Usta Sardor Bekov' : 'Usta Dilshod Nazarov'}" required>
+              </div>
+              <div class="field">
+                <label>Taklif narxi (so‘m)</label>
+                <input name="priceUzs" type="number" value="260000" min="10000" required>
+              </div>
+              <div class="field">
+                <label>Boshlash sanasi</label>
+                <input name="startDate" value="2026-12-15 16:00" required>
+              </div>
+              <div class="field full">
+                <label>Ish tarkibi</label>
+                <textarea name="workScope" rows="2" required>Sifon va qistirmani almashtirish, bosim ostida sinash</textarea>
+              </div>
+              <div class="field full">
+                <button type="submit" class="btn ${isClosed ? 'btn-danger' : 'btn-primary'}">
+                  ${isClosed ? 'Yopilgan e’longa taklif yuborib ko‘rish (409 Rad sinovi)' : 'Taklif yuborish'}
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Usta kabineti — Kelishilgan ishlar</h2>
+                <p class="card-subtitle">Mijoz tasdiqlagan ishlar darhol bu yerda ko‘rinadi</p>
+              </div>
+              <span class="badge ${acceptedJob ? 'badge-agreed' : 'badge-muted'}">
+                ${acceptedJob ? '1 ta faol kelishuv' : 'Hozircha yo‘q'}
+              </span>
+            </div>
+            ${acceptedJob ? `
+              <div class="cabinet-box" style="margin-bottom:14px;">
+                <div style="font-size:12px; font-weight:800; color:var(--green);">TASDIQLANGAN BUYURTMA · ${acceptedJob.id}</div>
+                <div style="font-size:16px; font-weight:700; margin:6px 0;">${acceptedJob.masterName}</div>
+                <div style="font-size:13px; color:var(--ink-muted);">
+                  <strong>Ish:</strong> ${acceptedJob.listingTitle}<br>
+                  <strong>Mijoz:</strong> ${acceptedJob.clientName}<br>
+                  <strong>Hudud:</strong> ${acceptedJob.district}<br>
+                  <strong>Narx:</strong> ${formatUzs(acceptedJob.priceUzs)}<br>
+                  <strong>Boshlash:</strong> ${acceptedJob.startDate}<br>
+                  <strong>Holat:</strong> <span class="badge badge-agreed">AGREED</span>
+                </div>
+              </div>
+            ` : `
+              <div style="padding:18px; background:var(--surface-soft); border-radius:10px; color:var(--ink-muted); font-size:13px;">
+                Hali mijoz tomonidan birorta taklif tanlanmagan. Mijoz kabinetiga o‘tib, uchta taklifdan birini tanlang.
+              </div>
+            `}
+            <div class="photo-box" style="margin-top:12px;">
+              ${listing.photoSvg}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderCreateView() {
+      return `
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Yangi ta’mir e’loni yaratish (W01)</h2>
+              <p class="card-subtitle">Birinchi relizda bitta xizmat toifasi (Santexnika) bilan boshlanadi</p>
+            </div>
+            <span class="pill pill-teal">Toifa: Santexnika</span>
+          </div>
+
+          <form onsubmit="createListingFromForm(event)" class="form-grid">
+            <div class="field">
+              <label>Uy egasi (Mijoz)</label>
+              <input name="clientName" value="Aziz Rahimov" required>
+            </div>
+            <div class="field">
+              <label>Xizmat toifasi (1-reliz)</label>
+              <input name="category" value="Santexnika" readonly>
+            </div>
+            <div class="field full">
+              <label>Muammo sarlavhasi</label>
+              <input name="title" value="Hammom kranidan suv tomchilashini tuzatish" required>
+            </div>
+            <div class="field full">
+              <label>Muammo tavsifi va ish hajmi</label>
+              <textarea name="description" rows="3" required>Hammom aralashtirgich krani yopilganda ham suv tomchilayapti. Kartrijni almashtirish va bosimni tekshirish kerak.</textarea>
+            </div>
+            <div class="field">
+              <label>Hudud</label>
+              <input name="district" value="Yunusobod tumani, 4-mavze" required>
+            </div>
+            <div class="field">
+              <label>Kutilayotgan muddat</label>
+              <input name="deadlineDate" type="date" value="2026-12-20" required>
+            </div>
+            <div class="field full">
+              <label>Muammo rasmi (namuna tanlash)</label>
+              <select name="photoPreset">
+                <option value="faucet">Hammom krani nosozligi rasmi (SVG)</option>
+                <option value="pipe">Oshxona quvuri va sifon oqishi rasmi (SVG)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <button type="submit" class="btn btn-primary">E’lonni joylash (OPEN)</button>
+            </div>
+          </form>
+        </section>
+      `;
+    }
+
+    function render() {
+      renderFeedback();
+      document.getElementById('tabClient').classList.toggle('active', state.activeTab === 'client');
+      document.getElementById('tabMaster').classList.toggle('active', state.activeTab === 'master');
+      document.getElementById('tabCreate').classList.toggle('active', state.activeTab === 'create');
+
+      document.getElementById('stepCreate').classList.toggle('active', currentDemoMode === 'create');
+      document.getElementById('stepCompare').classList.toggle('active', currentDemoMode === 'compare');
+      document.getElementById('stepAccepted').classList.toggle('active', currentDemoMode === 'accepted');
+      document.getElementById('stepRejected').classList.toggle('active', currentDemoMode === 'rejected');
+
+      const root = document.getElementById('appRoot');
+      if (state.activeTab === 'client') {
+        root.innerHTML = renderClientView();
+      } else if (state.activeTab === 'master') {
+        root.innerHTML = renderMasterView();
+      } else {
+        root.innerHTML = renderCreateView();
+      }
+    }
+
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const demo = params.get('demo');
+      if (demo && ['create', 'compare', 'accepted', 'rejected', 'master'].includes(demo)) {
+        applyDemoMode(demo);
+      } else {
+        render();
+      }
+    })();
+  </script>
+</body>
+</html>
